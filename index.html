@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Portfolio de Roane - Étudiant 42 | Développeur C & Low-Level Programming">
+	<title>Roane | Étudiant 42 - Low-Level Developer</title>
+
+	<!-- Google Fonts - Fira Code -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+
+	<!-- Styles -->
+	<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+	<!-- ============================================
+         HERO SECTION - ASCII Art & Compilation
+         ============================================ -->
+	<section class="hero" id="home">
+		<div class="hero-content">
+			<pre class="ascii-art">
+██████╗  ██████╗  █████╗ ███╗   ██╗███████╗
+██╔══██╗██╔═══██╗██╔══██╗████╗  ██║██╔════╝
+██████╔╝██║   ██║███████║██╔██╗ ██║█████╗  
+██╔══██╗██║   ██║██╔══██║██║╚██╗██║██╔══╝  
+██║  ██║╚██████╔╝██║  ██║██║ ╚████║███████╗
+╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝
+            </pre>
+
+			<p class="hero-subtitle">
+				<span class="comment">// Student @ 42 | Low-Level Enthusiast</span>
+			</p>
+
+			<div class="compile-bar">
+				<div class="terminal-header">
+					<span class="terminal-btn close"></span>
+					<span class="terminal-btn minimize"></span>
+					<span class="terminal-btn maximize"></span>
+					<span class="terminal-title">gcc -Wall -Wextra -Werror portfolio.c</span>
+				</div>
+				<div class="progress">
+					<div class="progress-fill"></div>
+					<span class="progress-text">Compiling...</span>
+				</div>
+			</div>
+
+			<nav class="hero-nav" style="margin-top: 2rem;">
+				<a href="#about" class="contact-link">> ./about</a>
+				<a href="#skills" class="contact-link">> ./skills</a>
+				<a href="#projects" class="contact-link">> ./projects</a>
+				<a href="#contact" class="contact-link">> ./contact</a>
+			</nav>
+
+			<!-- Language Switcher -->
+			<div class="language-switcher">
+				<span class="switcher-label">switch_language:</span>
+				<div class="language-buttons">
+					<button class="lang-btn active" data-lang="c" title="C Language">
+						<span class="lang-icon">C</span>
+					</button>
+					<button class="lang-btn" data-lang="python" title="Python">
+						<span class="lang-icon">🐍</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+         ABOUT SECTION - Code Style Bio
+         ============================================ -->
+	<section id="about">
+		<div class="container">
+			<h2 class="section-header">about.c</h2>
+
+			<div class="terminal-window">
+				<div class="terminal-header">
+					<span class="terminal-btn close"></span>
+					<span class="terminal-btn minimize"></span>
+					<span class="terminal-btn maximize"></span>
+					<span class="terminal-title">vim about.c</span>
+				</div>
+				<div class="terminal-body">
+					<div class="code-block">
+						<pre class="about-code"><span class="line-number"> 1</span><span class="comment">/*</span>
+<span class="line-number"> 2</span><span class="comment">** ████████████████████████████████████████</span>
+<span class="line-number"> 3</span><span class="comment">** who_am_i.c - Student Profile</span>
+<span class="line-number"> 4</span><span class="comment">** ████████████████████████████████████████</span>
+<span class="line-number"> 5</span><span class="comment">*/</span>
+<span class="line-number"> 6</span>
+<span class="line-number"> 7</span><span class="keyword">typedef struct</span> <span class="type">s_student</span>
+<span class="line-number"> 8</span>{
+<span class="line-number"> 9</span>    <span class="type">char</span>    *name;         <span class="comment">// "Roane"</span>
+<span class="line-number">10</span>    <span class="type">char</span>    *school;       <span class="comment">// "42"</span>
+<span class="line-number">11</span>    <span class="type">char</span>    *location;     <span class="comment">// "Paris, France"</span>
+<span class="line-number">12</span>    <span class="type">char</span>    **passions;    <span class="comment">// {"C", "Low-Level", "Systems"}</span>
+<span class="line-number">13</span>}   <span class="type">t_student</span>;
+<span class="line-number">14</span>
+<span class="line-number">15</span><span class="type">t_student</span>   *<span class="function">init_me</span>(<span class="type">void</span>)
+<span class="line-number">16</span>{
+<span class="line-number">17</span>    <span class="type">t_student</span>   *me;
+<span class="line-number">18</span>
+<span class="line-number">19</span>    me = <span class="function">malloc</span>(<span class="keyword">sizeof</span>(<span class="type">t_student</span>));
+<span class="line-number">20</span>    <span class="keyword">if</span> (!me)
+<span class="line-number">21</span>        <span class="keyword">return</span> (<span class="number">NULL</span>);
+<span class="line-number">22</span>    me->name = <span class="function">ft_strdup</span>(<span class="string">"Roane"</span>);
+<span class="line-number">23</span>    me->school = <span class="function">ft_strdup</span>(<span class="string">"42"</span>);
+<span class="line-number">24</span>    me->passion = <span class="string">"Building from scratch"</span>;
+<span class="line-number">25</span>    <span class="keyword">return</span> (me);
+<span class="line-number">26</span>}</pre>
+					</div>
+
+					<div style="margin-top: 2rem; color: var(--terminal-gray);">
+						<p><span class="prompt">$></span> <span class="function">cat</span> description.txt</p>
+						<p style="margin-top: 1rem; line-height: 1.8;">
+							Passionné par la programmation bas niveau et les systèmes,
+							j'explore les fondations de l'informatique à travers le langage C.
+							À 42, j'apprends à penser comme une machine, à optimiser chaque octet,
+							et à comprendre ce qui se passe vraiment sous le capot.<span class="cursor"></span>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+         SKILLS SECTION - Memory Map Style
+         ============================================ -->
+	<section id="skills">
+		<div class="container">
+			<h2 class="section-header">memory_map.h</h2>
+
+			<div class="memory-map">
+				<div class="memory-header">
+					┌─────────────────────────────────────────────────────────────┐<br>
+					│ MEMORY ALLOCATION - SKILLS SEGMENT [0x00400000-0x00FFFFFF]│<br>
+					└─────────────────────────────────────────────────────────────┘
+				</div>
+
+				<div class="skill-row">
+					<span class="skill-name">C Language</span>
+					<div class="skill-bar">
+						<div class="skill-fill" style="width: 85%"></div>
+					</div>
+					<span class="skill-percent">85%</span>
+				</div>
+
+				<div class="skill-row">
+					<span class="skill-name">Shell / Bash</span>
+					<div class="skill-bar">
+						<div class="skill-fill" style="width: 75%"></div>
+					</div>
+					<span class="skill-percent">75%</span>
+				</div>
+
+				<div class="skill-row">
+					<span class="skill-name">Git</span>
+					<div class="skill-bar">
+						<div class="skill-fill" style="width: 80%"></div>
+					</div>
+					<span class="skill-percent">80%</span>
+				</div>
+
+				<div class="skill-row">
+					<span class="skill-name">Makefile</span>
+					<div class="skill-bar">
+						<div class="skill-fill" style="width: 70%"></div>
+					</div>
+					<span class="skill-percent">70%</span>
+				</div>
+
+				<div class="skill-row">
+					<span class="skill-name">Data Structures</span>
+					<div class="skill-bar">
+						<div class="skill-fill" style="width: 75%"></div>
+					</div>
+					<span class="skill-percent">75%</span>
+				</div>
+
+				<div class="skill-row">
+					<span class="skill-name">Problem Solving</span>
+					<div class="skill-bar">
+						<div class="skill-fill" style="width: 90%"></div>
+					</div>
+					<span class="skill-percent">90%</span>
+				</div>
+
+				<div style="margin-top: 1.5rem; color: var(--terminal-gray); font-size: 0.85rem;">
+					<span class="comment">// Memory leak check: valgrind --leak-check=full ./skills</span><br>
+					<span style="color: var(--terminal-green);">All heap blocks were freed -- no leaks are
+						possible</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+         PROJECTS SECTION - 42 Projects
+         ============================================ -->
+	<section id="projects">
+		<div class="container">
+			<h2 class="section-header">projects/</h2>
+
+			<div style="margin-bottom: 2rem; color: var(--terminal-gray);">
+				<span class="prompt">$></span> ls -la ~/42/projects/
+			</div>
+
+			<div class="projects-grid">
+				<!-- Libft -->
+				<div class="project-card">
+					<h3 class="project-name glitch" data-text="libft">libft</h3>
+					<p class="project-description">
+						Ma propre bibliothèque C. Recréation des fonctions standard
+						de la libc + fonctions utilitaires pour les futurs projets.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">C</span>
+						<span class="tech-tag">Makefile</span>
+						<span class="tech-tag">Memory</span>
+					</div>
+				</div>
+
+				<!-- ft_printf -->
+				<div class="project-card">
+					<h3 class="project-name glitch" data-text="ft_printf">ft_printf</h3>
+					<p class="project-description">
+						Recréation de printf. Gestion des conversions, flags,
+						et variadic functions en C.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">C</span>
+						<span class="tech-tag">Variadic</span>
+						<span class="tech-tag">Parsing</span>
+					</div>
+				</div>
+
+				<!-- get_next_line -->
+				<div class="project-card">
+					<h3 class="project-name glitch" data-text="get_next_line">get_next_line</h3>
+					<p class="project-description">
+						Lecture ligne par ligne depuis un file descriptor.
+						Utilisation de static variables et buffer management.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">C</span>
+						<span class="tech-tag">File I/O</span>
+						<span class="tech-tag">Static</span>
+					</div>
+				</div>
+
+				<!-- Pipex -->
+				<div class="project-card">
+					<h3 class="project-name glitch" data-text="pipex">pipex</h3>
+					<p class="project-description">
+						Simulation du pipe shell. Fork, execve, dup2 et
+						communication inter-processus.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">C</span>
+						<span class="tech-tag">Unix</span>
+						<span class="tech-tag">Processes</span>
+					</div>
+				</div>
+
+				<!-- Push_swap -->
+				<div class="project-card">
+					<h3 class="project-name glitch" data-text="push_swap">push_swap</h3>
+					<p class="project-description">
+						Algorithme de tri avec deux stacks et un set limité
+						d'opérations. Optimisation et complexité.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">C</span>
+						<span class="tech-tag">Algorithms</span>
+						<span class="tech-tag">Stacks</span>
+					</div>
+				</div>
+
+				<!-- Minishell -->
+				<div class="project-card">
+					<h3 class="project-name glitch" data-text="minishell">minishell</h3>
+					<p class="project-description">
+						Création d'un shell. Parsing, built-ins, redirections,
+						pipes et gestion des signaux.
+					</p>
+					<div class="project-tech">
+						<span class="tech-tag">C</span>
+						<span class="tech-tag">Shell</span>
+						<span class="tech-tag">Signals</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+         CONTACT SECTION - Terminal Style
+         ============================================ -->
+	<section id="contact">
+		<div class="container">
+			<h2 class="section-header">connect.sh</h2>
+
+			<div class="terminal-window contact-terminal">
+				<div class="terminal-header">
+					<span class="terminal-btn close"></span>
+					<span class="terminal-btn minimize"></span>
+					<span class="terminal-btn maximize"></span>
+					<span class="terminal-title">bash - contact</span>
+				</div>
+				<div class="terminal-body">
+					<p style="margin-bottom: 1.5rem;">
+						<span class="prompt">$></span> <span class="function">cat</span> contact.txt
+					</p>
+					<p style="color: var(--terminal-gray); margin-bottom: 2rem;">
+						Envie de collaborer sur un projet ou juste discuter code ?<br>
+						N'hésite pas à me contacter !<span class="cursor"></span>
+					</p>
+
+					<div class="contact-links">
+						<a href="https://github.com/I34IO" class="contact-link" target="_blank">
+							<span>></span> GitHub
+						</a>
+						<a href="https://www.linkedin.com/in/roane-azouani-a62424198/" class="contact-link"
+							target="_blank">
+							<span>></span> LinkedIn
+						</a>
+						<a href="mailto:roane@student.42.fr" class="contact-link">
+							<span>></span> Email
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+         FOOTER
+         ============================================ -->
+	<footer>
+		<p>
+			<span class="memory-address">0x00000000</span> |
+			Built with <span style="color: var(--terminal-green);">♥</span> and malloc() |
+			<span class="memory-address">0xFFFFFFFF</span>
+		</p>
+		<p style="margin-top: 0.5rem;">
+			<span class="comment">// © 2026 Roane - Made at 42</span>
+		</p>
+	</footer>
+
+	<!-- Scripts -->
+	<script src="js/main.js"></script>
+</body>
+
+</html>
